@@ -12,6 +12,6 @@ profile work {
 }
 
 profile office2 {
-	output "Samsung Electric Company LS24D60xU HNAYC00241" enable mode 2560x1440 scale 1.0 position 0,0
-	output eDP-1 enable mode 2944x1840@89.999Hz scale 1.6 position 2560,636
+	output eDP-1 enable mode 2944x1840@89.999Hz scale 1.6 position 0,618
+	output "Samsung Electric Company LS24D60xU HNAYC00241" enable mode 2560x1440@99.946Hz scale 1.0 position 1840,0
 }
