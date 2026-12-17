@@ -38,7 +38,7 @@ Plug 'windwp/nvim-autopairs'
 Plug 'kylechui/nvim-surround'
 
 " Nicer statusline
-Plug 'NTBBloodbath/galaxyline.nvim'
+Plug 'nvim-lualine/lualine.nvim'
 
 " Sticky header
 Plug 'nvim-treesitter/nvim-treesitter-context'
