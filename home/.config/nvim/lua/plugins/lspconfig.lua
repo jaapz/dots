@@ -1,6 +1,8 @@
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-vim.lsp.config("ts_ls", {
+vim.lsp.config('*', { capabilities = capabilities })
+
+vim.lsp.config("tsc", {
   on_attach = function(client, bufnr)
     client.server_capabilities.documentFormattingProvider = false
     client.server_capabilities.documentRangeFormattingProvider = false
@@ -17,11 +19,9 @@ vim.lsp.config("gopls", {
 
 vim.lsp.enable({
     'ty',
-    'ts_ls',
+    'tsc',
     'gopls',
     'ruff',
-}, {
-    capabilities = capabilities
 })
 
 -- disable lsp highlighting for all lsp's (use treesitter instead)
@@ -62,16 +62,10 @@ require("null-ls").setup({
         require("none-ls.formatting.eslint_d"),
         require("none-ls.diagnostics.eslint_d"),
         require("none-ls.code_actions.eslint_d"),
-        require("none-ls.diagnostics.flake8"),
         require("null-ls").builtins.diagnostics.stylelint,
         require("null-ls").builtins.diagnostics.golangci_lint.with({
             prefer_local = ".tools",
-            args = {
-                "run",
-                "--fix=false",
-                "--fast",
-                "--out-format=json",
-            },
+            extra_args = { "--fast-only" },
         }),
     },
 })
